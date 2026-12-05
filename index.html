@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G11 • 3D Realistic Hardware Workbench &amp; Working DC Motor Model</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- FLOATING 3D COMPONENT NAME IN AIR -->
+  <div id="airLabel" class="air-label hidden">
+    <div class="air-label-title" id="airLabelTitle">PMDC Motor</div>
+    <div class="air-label-sub" id="airLabelSub">Actuator • 1500 RPM</div>
+  </div>
+
+  <!-- TOP HUD -->
+  <header class="hud-top">
+    <div class="brand-card">
+      <div class="kicker">GROUP G11 • BEEE PBL 3D HARDWARE WORKBENCH</div>
+      <h1>Automatic DC Motor Speed-Control System</h1>
+      <p class="hint">Click any component for mid-air label &amp; specs • Drag to orbit • Scroll to zoom</p>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="t-box">
+        <span>ACTUAL SPEED</span>
+        <strong class="cyan"><span id="hudRpm">0</span> RPM</strong>
+      </div>
+      <div class="t-box">
+        <span>PWM DUTY</span>
+        <strong class="amber"><span id="hudDuty">0.0</span> %</strong>
+      </div>
+      <div class="t-box">
+        <span>ARMATURE CURRENT</span>
+        <strong class="emerald"><span id="hudIa">0.00</span> A</strong>
+      </div>
+      <div class="t-box">
+        <span>AVG VOLTAGE</span>
+        <strong><span id="hudVavg">0.00</span> V</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING COMPONENT INSPECTOR CARD -->
+  <aside id="inspectorCard" class="inspector-card hidden">
+    <div class="insp-header">
+      <span class="insp-tag" id="inspTag">SELECTED COMPONENT</span>
+      <button id="closeInspector" class="close-btn" title="Close">&times;</button>
+    </div>
+    <h2 id="inspName">PMDC Motor (Actuator)</h2>
+    <div class="insp-spec" id="inspSpec">12V–48V • Ra = 1.8 Ω • Ke = 0.048 V/(rad/s)</div>
+    <p id="inspDesc">Converts modulated electrical power into controlled mechanical rotation.</p>
+    <div class="insp-live" id="inspLive">Live State: Spinning</div>
+  </aside>
+
+  <!-- BOTTOM CONTROL DOCK -->
+  <footer class="control-dock">
+    <div class="mode-switch">
+      <button id="btnClosed" class="dock-btn active">CLOSED-LOOP PID</button>
+      <button id="btnOpen" class="dock-btn">OPEN-LOOP MANUAL</button>
+    </div>
+
+    <div class="slider-item">
+      <div class="s-head">
+        <label for="targetSlider">Target Setpoint</label>
+        <span class="cyan"><span id="lblTarget">1500</span> RPM</span>
+      </div>
+      <input type="range" id="targetSlider" min="400" max="3000" step="20" value="1500" />
+    </div>
+
+    <div class="slider-item">
+      <div class="s-head">
+        <label for="loadSlider">Shaft Mechanical Load</label>
+        <span class="amber"><span id="lblLoad">30</span> %</span>
+      </div>
+      <input type="range" id="loadSlider" min="0" max="100" step="1" value="30" />
+    </div>
+
+    <div class="slider-item" id="manualGroup">
+      <div class="s-head">
+        <label for="pwmSlider">Manual PWM Duty</label>
+        <span><span id="lblPwm">62</span> %</span>
+      </div>
+      <input type="range" id="pwmSlider" min="5" max="100" step="1" value="62" disabled />
+    </div>
+
+    <div class="dock-actions">
+      <button id="btnSpike" class="action-pill warn">⚡ Load Spike (85%)</button>
+      <button id="btnLamp" class="action-pill neutral">💡 Lamp: ON</button>
+      <button id="btnSound" class="action-pill accent">🔊 Audio: ON</button>
+      <button id="btnResetCam" class="action-pill neutral">🎥 Reset View</button>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
